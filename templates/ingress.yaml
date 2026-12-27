@@ -1,0 +1,28 @@
+{{- if .Values.ingress.enabled }}
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: my-ingress
+  annotations:
+    nginx.ingress.kubernetes.io/rewrite-target: /
+spec:
+  ingressClassName: {{ .Values.ingress.className }}
+  rules:
+    - host: {{ .Values.ingress.host | quote }}
+      http:
+        paths:
+          - path: {{ .Values.httpd.path }}
+            pathType: Prefix
+            backend:
+              service:
+                name: my-service-1
+                port:
+                  number: {{ .Values.httpd.service.port }}
+          - path: {{ .Values.nginx.path }}
+            pathType: Prefix
+            backend:
+              service:
+                name: my-service-2
+                port:
+                  number: {{ .Values.nginx.service.port }}
+{{- end }}
