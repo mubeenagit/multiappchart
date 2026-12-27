@@ -25,4 +25,4 @@ nginx:
 ingress:
   enabled: true
   className: nginx
-  host: "<YOUR-NEW-ELB-DNS>"
+  host: "a7f5b0d5260bf46549baa99adefd64fb-809802407.ap-southeast-2.elb.amazonaws.com"
