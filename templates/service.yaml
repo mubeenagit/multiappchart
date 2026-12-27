@@ -1,0 +1,25 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-service-1
+spec:
+  type: {{ .Values.httpd.service.type }}
+  selector:
+    app: devops1
+  ports:
+    - port: {{ .Values.httpd.service.port }}
+      targetPort: {{ .Values.httpd.service.targetPort }}
+      #nodePort: 30008
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: my-service-2
+spec:
+  type: {{ .Values.nginx.service.type }}
+  selector:
+    app: devops2
+  ports:
+    - port: {{ .Values.nginx.service.port }}
+      targetPort: {{ .Values.nginx.service.targetPort }}
+      #nodePort: 30009
